@@ -23,21 +23,25 @@ from .models import Post
 
 # In the home view in blog/views.py
 
-from .models import Post, Category # Import Category
+# blog/views.py
+from .models import Post, Category, Podcaster # Import DailyJournal
+
 
 def home(request):
     latest_posts = Post.objects.all().order_by('-created_at')[:2]
-    categories = Category.objects.all() # Get all categories
-    # Get up to 3 posts marked as trending
+    categories = Category.objects.all()
     trending_posts = Post.objects.filter(is_trending=True).order_by('-created_at')[:3]
+
+    # Get all Podcaster objects
+    podcasters = Podcaster.objects.all()
 
     context = {
         'posts': latest_posts,
         'categories': categories,
-        'trending_posts': trending_posts, # Add trending posts to the context
+        'trending_posts': trending_posts,
+        'podcasters': podcasters, # Pass podcasters to the template
     }
     return render(request, 'index.html', context)
-
 # Add this new function
 def post_detail(request, slug):
     # Fetch the specific post using the slug from the URL

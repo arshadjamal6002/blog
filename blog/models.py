@@ -2,7 +2,31 @@
 
 from django.db import models
 
+# Model for Tags (used by Podcasters)
+class Tag(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    slug = models.SlugField(max_length=50, unique=True)
 
+    def __str__(self):
+        return self.name
+
+# Model for the Podcaster cards on the homepage
+class Podcaster(models.Model):
+    name = models.CharField(max_length=100)
+    profile_picture = models.ImageField(upload_to='podcasters/')
+    is_verified = models.BooleanField(default=True)
+    tags = models.ManyToManyField(Tag, blank=True)
+
+    # Social Media Links (optional)
+    twitter_url = models.URLField(max_length=200, null=True, blank=True)
+    facebook_url = models.URLField(max_length=200, null=True, blank=True)
+    pinterest_url = models.URLField(max_length=200, null=True, blank=True)
+
+    class Meta:
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
     
 # blog/models.py
 
